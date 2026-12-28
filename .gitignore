@@ -1,0 +1,77 @@
+# ===========================================================================
+# rsi-multiview-augmentation — .gitignore
+# Rule: code is shared, lab data never is.
+# Commit this file FIRST, before any other file.
+# ===========================================================================
+
+# ---- Data (lab / collaborator images — never commit) ----------------------
+data/
+age_group_experiment_data/
+*.xlsx
+*.xls
+*.mp4
+*.avi
+
+# ---- Extracted embeddings and caches --------------------------------------
+resnet50_embeddings/
+vit_embeddings/
+embeddings/
+features/
+*.npy
+*.npz
+
+# ---- Organism images: block everywhere except README figures --------------
+*.png
+*.jpg
+*.jpeg
+*.tif
+*.tiff
+!assets/**
+
+# ---- Trained probes, scalers, pickles, checkpoints ------------------------
+*.keras
+*.h5
+*.hdf5
+*.pth
+*.pt
+*.pkl
+*.joblib
+checkpoints/
+
+# ---- Prediction / label CSVs ----------------------------------------------
+*.csv
+!results/paper/**/*.csv
+
+# ---- Results: ignore what the code writes, keep what you add by hand ------
+results/*
+!results/paper/
+!results/paper/**
+
+# ---- Python / tools --------------------------------------------------------
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+.env
+.venv/
+venv/
+env/
+*.log
+
+# ---- Editors / OS ----------------------------------------------------------
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- Archives / scratch ----------------------------------------------------
+*.zip
+*.bak
+*.tmp
+old/
+scratch/
